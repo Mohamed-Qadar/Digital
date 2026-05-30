@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Services{% endblock %}
+{% block meta_description %}HelFursad services — web development, mobile apps, API & backend, UI/UX design, cloud & DevOps, and consulting.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="section-badge">What We Can Do</span>
+        <h1 class="page-title">Our Services</h1>
+        <p class="page-subtitle">Full-stack software development services to bring your ideas to life.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card service-card-full h-100">
+                    <div class="service-icon">
+                        <i class="bi {{ service.icon }}"></i>
+                    </div>
+                    <h4>{{ service.title }}</h4>
+                    <p>{{ service.description }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-5">
+                <i class="bi bi-tools display-4 d-block mb-3"></i>
+                <p>Services will be available soon. Check back later!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="section-title">How We Work</h2>
+                <div class="process-steps mt-4">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h6>Discovery</h6>
+                            <p class="text-muted mb-0">We understand your goals, users, and technical requirements.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h6>Design & Plan</h6>
+                            <p class="text-muted mb-0">We create wireframes, architecture, and a clear roadmap.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h6>Build</h6>
+                            <p class="text-muted mb-0">Agile development with regular updates and feedback loops.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h6>Launch & Support</h6>
+                            <p class="text-muted mb-0">We deploy, monitor, and maintain your product long-term.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="cta-box">
+                    <h3>Have a project in mind?</h3>
+                    <p>Tell us about your idea and we'll help you figure out the best approach.</p>
+                    <a href="{% url 'contact' %}" class="btn btn-accent">Start a Conversation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

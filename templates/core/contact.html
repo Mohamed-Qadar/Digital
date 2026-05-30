@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact{% endblock %}
+{% block meta_description %}Get in touch with HelFursad — email, phone, and contact form for your software project inquiries.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="section-badge">Get in Touch</span>
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-subtitle">Have a project in mind? We'd love to hear from you.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <h3 class="mb-4">Send us a message</h3>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_name" class="form-label">Name</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                <div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="id_subject" class="form-label">Subject</label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}
+                                <div class="invalid-feedback d-block">{{ form.subject.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="id_message" class="form-label">Message</label>
+                                {{ form.message }}
+                                {% if form.message.errors %}
+                                <div class="invalid-feedback d-block">{{ form.message.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-accent btn-lg">
+                                    <i class="bi bi-send me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="contact-info-card">
+                    <h3 class="mb-4">Where to reach us</h3>
+
+                    {% if site.email %}
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="bi bi-envelope"></i></div>
+                        <div>
+                            <h6>Email</h6>
+                            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if site.phone %}
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="bi bi-telephone"></i></div>
+                        <div>
+                            <h6>Phone</h6>
+                            <span>{{ site.phone }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if site.address %}
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <h6>Address</h6>
+                            <span>{{ site.address }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="bi bi-clock"></i></div>
+                        <div>
+                            <h6>Business Hours</h6>
+                            <span>Mon – Fri, 9:00 AM – 6:00 PM EAT</span>
+                        </div>
+                    </div>
+
+                    {% if site.linkedin_url or site.github_url or site.twitter_url %}
+                    <hr class="my-4">
+                    <h6>Follow Us</h6>
+                    <div class="social-links mt-3">
+                        {% if site.linkedin_url %}
+                        <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        {% endif %}
+                        {% if site.github_url %}
+                        <a href="{{ site.github_url }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        {% endif %}
+                        {% if site.twitter_url %}
+                        <a href="{{ site.twitter_url }}" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

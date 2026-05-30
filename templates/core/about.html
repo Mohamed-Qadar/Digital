@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us{% endblock %}
+{% block meta_description %}Learn about HelFursad — our mission, vision, services, and commitment to driving Somalia's digital transformation.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="section-badge">About Us</span>
+        <h1 class="page-title">Who We Are</h1>
+        <p class="page-subtitle">{{ site.tagline }}</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">HelFursad</h2>
+                <p class="lead text-muted">{{ site.about_summary }}</p>
+                {% if site.about_full %}
+                <div class="about-content mt-4 text-muted">
+                    {{ site.about_full|linebreaks }}
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <div class="about-image-box">
+                    <div class="about-icon-grid">
+                        <div class="about-icon-item"><i class="bi bi-code-slash"></i></div>
+                        <div class="about-icon-item"><i class="bi bi-phone"></i></div>
+                        <div class="about-icon-item"><i class="bi bi-cloud-arrow-up"></i></div>
+                        <div class="about-icon-item"><i class="bi bi-robot"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="mission-card h-100">
+                    <div class="mission-icon"><i class="bi bi-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>{{ site.mission }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mission-card h-100">
+                    <div class="mission-icon"><i class="bi bi-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>{{ site.vision }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">What We Do</span>
+            <h2 class="section-title">Our Services</h2>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card service-card-full h-100">
+                    <div class="service-icon">
+                        <i class="bi {{ service.icon }}"></i>
+                    </div>
+                    <h4>{{ service.title }}</h4>
+                    <p>{{ service.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Why HelFursad</span>
+            <h2 class="section-title">Why Choose Us</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="why-card h-100">
+                    <i class="bi bi-people"></i>
+                    <h5>Experienced Development Team</h5>
+                    <p>Skilled engineers and designers with proven experience delivering real-world products.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-card h-100">
+                    <i class="bi bi-cpu"></i>
+                    <h5>Modern Technologies</h5>
+                    <p>We use current, reliable tools and frameworks to build future-ready solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-card h-100">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <h5>Scalable Solutions</h5>
+                    <p>Architecture designed to grow with your users, data, and business demands.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-card h-100">
+                    <i class="bi bi-shield-lock"></i>
+                    <h5>Secure Infrastructure</h5>
+                    <p>Security-first development with robust hosting and data protection practices.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-card h-100">
+                    <i class="bi bi-headset"></i>
+                    <h5>Continuous Support</h5>
+                    <p>Ongoing maintenance, updates, and technical support after launch.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-card h-100">
+                    <i class="bi bi-person-check"></i>
+                    <h5>Client-Focused Approach</h5>
+                    <p>We listen, collaborate, and tailor every solution to your goals.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Our Stack</span>
+            <h2 class="section-title">Technologies We Use</h2>
+        </div>
+        <div class="tech-grid">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Django</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">Redis</span>
+            <span class="tech-pill">Docker</span>
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">GitHub Actions</span>
+            <span class="tech-pill">Linux</span>
+            <span class="tech-pill">REST APIs</span>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section section-padding bg-navy text-white">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge section-badge-light">By the Numbers</span>
+            <h2 class="section-title text-white">Company Statistics</h2>
+        </div>
+        <div class="row text-center g-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-item stat-item-light">
+                    <h3 class="stat-number">{{ site.stat_projects }}+</h3>
+                    <p class="stat-label">Projects Delivered</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item stat-item-light">
+                    <h3 class="stat-number">{{ site.stat_users }}+</h3>
+                    <p class="stat-label">Users Reached</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item stat-item-light">
+                    <h3 class="stat-number">{{ site.stat_uptime }}</h3>
+                    <p class="stat-label">Service Availability</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item stat-item-light">
+                    <h3 class="stat-number">{{ site.stat_support }}</h3>
+                    <p class="stat-label">Technical Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="cta-box text-center">
+            <h2>Ready to Build Your Next Digital Solution?</h2>
+            <p class="lead mb-4">Let's work together to turn your ideas into powerful digital products.</p>
+            <a href="{% url 'contact' %}" class="btn btn-accent btn-lg">Contact Us Today</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
