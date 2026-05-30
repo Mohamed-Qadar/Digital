@@ -1,8 +1,8 @@
 # HelFursad — Corporate Portfolio Website
 
-**Find opportunity. Build digital Somalia.**
+**Driving Somalia's Digital Transformation**
 
-A modern corporate portfolio website for HelFursad, a software development company. Built with Django, Bootstrap 5, and custom CSS.
+A modern corporate portfolio website for HelFursad, a technology company. Built with Django, Bootstrap 5, and custom CSS.
 
 ## Features
 
@@ -101,4 +101,4 @@ HelFursad/
 
 ## License
 
-Private — HelFursad © 2026
+See [LICENSE](LICENSE).
